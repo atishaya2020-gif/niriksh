@@ -22,7 +22,7 @@ export const StatusIndicator = ({ status = 'ACTIVE', label }) => {
   };
 
   return (
-    <div className="inline-flex items-center gap-2 font-mono-id text-xs text-purple-200">
+    <div className="inline-flex items-center gap-2 font-mono-id text-xs text-zinc-200">
       <span className="relative flex h-2.5 w-2.5">
         <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${getDotStyle()}`} />
         <span className={`relative inline-flex rounded-full h-2.5 w-2.5 shadow-sm ${getDotStyle()}`} />

@@ -11,25 +11,25 @@ export const Breadcrumbs = () => {
   }
 
   return (
-    <nav className="flex items-center space-x-2 text-xs font-mono-id text-purple-400/60">
-      <Link to="/dashboard" className="hover:text-purple-200 transition-colors flex items-center gap-1">
-        <Home className="w-3.5 h-3.5" />
+    <nav className="flex items-center space-x-2 text-sm font-mono-id text-zinc-400 min-w-0 overflow-hidden">
+      <Link to="/dashboard" className="hover:text-zinc-200 transition-colors flex items-center gap-1">
+        <Home className="w-4 h-4" />
         <span>COMMAND</span>
       </Link>
       {pathnames.map((value, index) => {
         const to = `/${pathnames.slice(0, index + 1).join('/')}`;
         const isLast = index === pathnames.length - 1;
-        const decodedValue = decodeURIComponent(value);
+        const decodedValue = decodeURIComponent(value).replace(/-/g, ' ');
 
         return (
           <React.Fragment key={to}>
-            <ChevronRight className="w-3 h-3 text-purple-600" />
+            <ChevronRight className="w-3.5 h-3.5 text-zinc-600 flex-shrink-0" />
             {isLast ? (
-              <span className="text-purple-200 font-bold uppercase tracking-wide">
+              <span className="text-white font-bold uppercase tracking-wide truncate">
                 {decodedValue}
               </span>
             ) : (
-              <Link to={to} className="hover:text-purple-200 transition-colors uppercase">
+              <Link to={to} className="hover:text-zinc-200 transition-colors uppercase">
                 {decodedValue}
               </Link>
             )}

@@ -27,13 +27,16 @@ from app.api import (
 
 from app.db.models import Base
 from app.db.neo4j import neo4j_client
-from app.db.postgres import SessionLocal, engine
+from app.db.postgres import SessionLocal, engine, ensure_user_profile_columns
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Create any missing PostgreSQL tables.
     Base.metadata.create_all(bind=engine)
+
+    # Add new user profile columns to databases created before signup existed.
+    ensure_user_profile_columns(engine)
 
     # Create the default admin account if it does not exist.
     db = SessionLocal()
@@ -176,6 +179,11 @@ app.include_router(
 @app.get(
     "/health",
     tags=["System"],
+)
+@app.get(
+    "/api/health",
+    tags=["System"],
+    include_in_schema=False,
 )
 def health():
     return {

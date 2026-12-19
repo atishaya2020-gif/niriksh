@@ -5,8 +5,11 @@ import Select from '../ui/Select';
 import Button from '../ui/Button';
 import Toast from '../ui/Toast';
 
-export const CrossStateModal = ({ isOpen, onClose }) => {
-  const [targetState, setTargetState] = useState('Haryana');
+const STATES = ['Punjab', 'Haryana', 'Delhi', 'Rajasthan', 'Himachal Pradesh', 'Chandigarh', 'Uttar Pradesh'];
+
+export const CrossStateModal = ({ isOpen, onClose, currentState }) => {
+  const targetOptions = STATES.filter((state) => state !== currentState).map((state) => ({ value: state, label: state }));
+  const [targetState, setTargetState] = useState(targetOptions[0]?.value || 'Haryana');
   const [reason, setReason] = useState('');
   const [duration, setDuration] = useState('7');
   const [scope, setScope] = useState('READ_ONLY');
@@ -27,26 +30,21 @@ export const CrossStateModal = ({ isOpen, onClose }) => {
         isOpen={isOpen}
         onClose={onClose}
         title="REQUEST CROSS-STATE INTELLIGENCE ACCESS"
-        subtitle="Current Active State: Punjab • Requesting Multi-Jurisdictional Scope"
+        subtitle={`Your home state: ${currentState || "Not set"} • Requesting multi-jurisdictional scope`}
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="p-3 bg-purple-950/40 border border-purple-500/30 rounded-xl text-xs text-purple-200">
+          <div className="p-3 bg-white/[0.03] border border-white/10 rounded-xl text-xs text-zinc-200">
             <span className="font-bold text-cyan-400 font-mono-id block mb-1">
               PROTOTYPE ACCESS CONTROL SIMULATION
             </span>
-            Cross-state data requests require multi-jurisdictional authorization and are logged in the immutable system audit trail.
+            This form is a prototype: the backend does not yet have a cross-state access API, so the request is not saved.
           </div>
 
           <Select
             label="Requested Target State"
             value={targetState}
             onChange={(e) => setTargetState(e.target.value)}
-            options={[
-              { value: 'Haryana', label: 'Haryana' },
-              { value: 'Delhi', label: 'Delhi NCR' },
-              { value: 'Rajasthan', label: 'Rajasthan' },
-              { value: 'Himachal Pradesh', label: 'Himachal Pradesh' }
-            ]}
+            options={targetOptions}
           />
 
           <Input
@@ -81,7 +79,7 @@ export const CrossStateModal = ({ isOpen, onClose }) => {
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-purple-900/40">
+          <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
             <Button variant="secondary" type="button" onClick={onClose}>
               Cancel
             </Button>
@@ -95,7 +93,7 @@ export const CrossStateModal = ({ isOpen, onClose }) => {
       {submitted && (
         <Toast
           type="success"
-          message="Cross-state access request submitted to State Liaison Officer."
+          message="Prototype only: request recorded on screen, not sent to the backend."
         />
       )}
     </>

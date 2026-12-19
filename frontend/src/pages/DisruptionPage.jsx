@@ -162,15 +162,15 @@ export const DisruptionPage = () => {
 
   return (
 
-    <div className="space-y-6">
+    <div className="space-y-8">
 
-      <div className="border-b border-purple-900/30 pb-4">
+      <div className="border-b border-white/10 pb-6">
 
-        <h1 className="text-2xl font-extrabold text-white font-mono-id">
+        <h1 className="text-3xl page-title">
           NETWORK DISRUPTION SIMULATOR
         </h1>
 
-        <p className="text-xs text-purple-300/70 font-mono-id mt-1">
+        <p className="text-sm text-zinc-400 font-mono-id mt-2">
           Estimate network impact when a selected entity is removed
         </p>
 
@@ -274,7 +274,7 @@ export const DisruptionPage = () => {
                 Simulation Result
               </h2>
 
-              <p className="text-xs text-purple-300/70">
+              <p className="text-xs text-zinc-300/70">
                 Target: {result.targetEntityId}
               </p>
 
@@ -284,13 +284,13 @@ export const DisruptionPage = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-            <div className="p-4 rounded-xl border border-purple-900/40 bg-slate-950/60">
+            <div className="p-4 rounded-xl border border-white/10 bg-[#0A0A0A]">
 
               <h3 className="text-cyan-300 font-bold mb-3">
                 BEFORE
               </h3>
 
-              <pre className="text-xs text-purple-200 whitespace-pre-wrap">
+              <pre className="text-xs text-zinc-200 whitespace-pre-wrap">
                 {JSON.stringify(
                   result.before,
                   null,
@@ -300,13 +300,13 @@ export const DisruptionPage = () => {
 
             </div>
 
-            <div className="p-4 rounded-xl border border-purple-900/40 bg-slate-950/60">
+            <div className="p-4 rounded-xl border border-white/10 bg-[#0A0A0A]">
 
               <h3 className="text-cyan-300 font-bold mb-3">
                 AFTER
               </h3>
 
-              <pre className="text-xs text-purple-200 whitespace-pre-wrap">
+              <pre className="text-xs text-zinc-200 whitespace-pre-wrap">
                 {JSON.stringify(
                   result.after,
                   null,
@@ -324,7 +324,7 @@ export const DisruptionPage = () => {
               IMPACT
             </h3>
 
-            <p className="text-sm text-purple-100">
+            <p className="text-sm text-zinc-100">
               {result.impactSummary}
             </p>
 

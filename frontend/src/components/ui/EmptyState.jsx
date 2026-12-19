@@ -10,12 +10,12 @@ export const EmptyState = ({
   icon: Icon = Database
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center p-12 text-center glass-panel border-dashed border-purple-800/40 rounded-2xl my-4">
-      <div className="p-4 bg-purple-950/60 rounded-2xl border border-purple-500/20 text-purple-400 mb-4">
+    <div className="flex flex-col items-center justify-center p-12 text-center glass-panel border-dashed border-white/10 rounded-2xl my-4">
+      <div className="p-4 bg-white/[0.03] rounded-2xl border border-white/10 text-zinc-400 mb-4">
         <Icon className="w-8 h-8" />
       </div>
-      <h4 className="text-base font-semibold text-purple-100">{title}</h4>
-      <p className="text-xs text-purple-300/60 max-w-sm mt-1 mb-6 font-mono-id">
+      <h4 className="text-base font-semibold text-zinc-100">{title}</h4>
+      <p className="text-xs text-zinc-300/60 max-w-sm mt-1 mb-6 font-mono-id">
         {description}
       </p>
       {actionLabel && onAction && (

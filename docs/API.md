@@ -6,7 +6,7 @@ Interactive OpenAPI documentation is served at `/docs`.
 
 ## Authentication
 
-All `/api` endpoints except `POST /api/auth/login` require a JWT bearer token.
+All `/api` endpoints except `POST /api/auth/login` and `POST /api/auth/signup` require a JWT bearer token.
 
 ```http
 Authorization: Bearer <access_token>
@@ -31,11 +31,30 @@ Response `200`:
 ```json
 {
   "access_token": "<jwt>",
-  "token_type": "bearer"
+  "token_type": "bearer",
+  "user": { "id": 1, "username": "admin", "role": "ADMIN", "status": "ACTIVE" }
 }
 ```
 
-Invalid credentials return `401`.
+Invalid credentials return `401`. An account that is `PENDING_VERIFICATION`, `SUSPENDED` or `BLOCKED` returns `403` with a message.
+
+### Signup
+
+`POST /api/auth/signup`
+Authentication: none
+
+```json
+{
+  "username": "vikram",
+  "password": "at-least-8-chars",
+  "full_name": "Vikramaditya Singh",
+  "requested_role": "SENIOR_INVESTIGATOR",
+  "department": "Cyber Crime & Network Intelligence",
+  "state": "Punjab"
+}
+```
+
+Allowed roles: `SENIOR_INVESTIGATOR`, `INVESTIGATOR`, `ANALYST`, `STATE_OFFICER`, `VIEWER`. Returns `201` with the new user (status `PENDING_VERIFICATION`). A taken username returns `409`; an administrator role returns `400`.
 
 ### Current user
 
@@ -48,7 +67,13 @@ Response `200`:
 {
   "id": 1,
   "username": "admin",
-  "role": "admin"
+  "role": "ADMIN",
+  "full_name": "System Administrator",
+  "department": "Central System Administration",
+  "state": null,
+  "status": "ACTIVE",
+  "last_login_at": "2026-12-19T06:30:00Z",
+  "created_at": "2026-12-19T06:00:00Z"
 }
 ```
 

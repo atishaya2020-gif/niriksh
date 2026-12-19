@@ -135,15 +135,15 @@ export const DataIntakePage = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
 
-      <div className="border-b border-purple-900/30 pb-4">
+      <div className="border-b border-white/10 pb-6">
 
-        <h1 className="text-2xl font-extrabold text-white font-mono-id">
+        <h1 className="text-3xl page-title">
           DATA INTAKE
         </h1>
 
-        <p className="text-xs text-purple-300/70 font-mono-id mt-1">
+        <p className="text-sm text-zinc-400 font-mono-id mt-2">
           Secure CSV ingestion for investigation records
         </p>
 
@@ -187,16 +187,16 @@ export const DataIntakePage = () => {
 
           </div>
 
-          <div className="border-2 border-dashed border-purple-700/50 rounded-xl p-8 text-center">
+          <div className="border-2 border-dashed border-white/10 hover:border-cyan-500/40 transition-colors rounded-xl p-8 text-center">
 
-            <FileText className="w-10 h-10 text-purple-300 mx-auto mb-4" />
+            <FileText className="w-10 h-10 text-zinc-300 mx-auto mb-4" />
 
             <input
               id="csv-file-input"
               type="file"
               accept=".csv,text/csv"
               onChange={handleFileChange}
-              className="block w-full text-sm text-purple-200 cursor-pointer"
+              className="block w-full max-w-md mx-auto text-sm text-zinc-300 cursor-pointer file:mr-4 file:px-4 file:py-2 file:rounded-lg file:border file:border-white/15 file:bg-[#0A0A0A] file:text-white file:font-semibold file:cursor-pointer hover:file:border-cyan-500/50"
             />
 
             {file && (
@@ -218,40 +218,50 @@ export const DataIntakePage = () => {
           )}
 
           {result && (
-            <div className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/20 text-emerald-300 text-xs">
+            <div className={`p-4 rounded-xl border text-xs ${result.status === 'completed' ? 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300' : 'border-amber-500/40 bg-amber-950/20 text-amber-200'}`}>
 
               <div className="flex items-center gap-2 mb-3">
 
-                <CheckCircle2 className="w-5 h-5" />
+                {result.status === 'completed' ? <CheckCircle2 className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
 
                 <span className="font-bold">
-                  CSV uploaded successfully
+                  {result.status === 'completed'
+                    ? 'CSV uploaded and processed successfully'
+                    : 'CSV uploaded, but processing finished with errors'}
                 </span>
 
               </div>
 
+              {result.errors?.length > 0 && (
+                <ul className="mb-4 space-y-1 font-mono-id text-[11px] list-disc pl-5">
+                  {result.errors.slice(0, 5).map((item, index) => (
+                    <li key={index}>{item.reason || item.message || JSON.stringify(item)}</li>
+                  ))}
+                </ul>
+              )}
+
               <div className="grid grid-cols-2 gap-4 mb-4">
-                <div className="p-2 bg-slate-900/50 rounded border border-purple-900/30">
-                  <p className="text-purple-400 uppercase text-[10px] font-bold">Records Received</p>
+                <div className="p-2 bg-white/[0.04] rounded border border-white/10">
+                  <p className="text-zinc-400 uppercase text-[10px] font-bold">Records Received</p>
                   <p className="text-cyan-300 text-lg font-bold">{result.job?.records_received || result.records_received || 0}</p>
                 </div>
-                <div className="p-2 bg-slate-900/50 rounded border border-purple-900/30">
-                  <p className="text-purple-400 uppercase text-[10px] font-bold">Records Processed</p>
+                <div className="p-2 bg-white/[0.04] rounded border border-white/10">
+                  <p className="text-zinc-400 uppercase text-[10px] font-bold">Records Processed</p>
                   <p className="text-emerald-300 text-lg font-bold">{result.job?.records_processed || result.records_imported || 0}</p>
                 </div>
-                <div className="p-2 bg-slate-900/50 rounded border border-purple-900/30">
-                  <p className="text-purple-400 uppercase text-[10px] font-bold">Entities Extracted</p>
+                <div className="p-2 bg-white/[0.04] rounded border border-white/10">
+                  <p className="text-zinc-400 uppercase text-[10px] font-bold">Entities Extracted</p>
                   <p className="text-cyan-300 text-lg font-bold">{result.job?.entities_extracted || result.entities_extracted || 0}</p>
                 </div>
-                <div className="p-2 bg-slate-900/50 rounded border border-purple-900/30">
-                  <p className="text-purple-400 uppercase text-[10px] font-bold">Relationships Detected</p>
+                <div className="p-2 bg-white/[0.04] rounded border border-white/10">
+                  <p className="text-zinc-400 uppercase text-[10px] font-bold">Relationships Detected</p>
                   <p className="text-cyan-300 text-lg font-bold">{result.job?.relationships_detected || result.relationships_detected || 0}</p>
                 </div>
               </div>
 
               <details className="cursor-pointer">
-                <summary className="text-[10px] text-purple-400/60 uppercase font-bold hover:text-purple-300">View Full Job Payload</summary>
-                <pre className="mt-2 p-2 bg-slate-950 rounded border border-purple-900/40 whitespace-pre-wrap text-[10px] text-purple-300/80 overflow-auto max-h-40">
+                <summary className="text-[10px] text-zinc-500 uppercase font-bold hover:text-zinc-300">View Full Job Payload</summary>
+                <pre className="mt-2 p-2 bg-[#0A0A0A] rounded border border-white/10 whitespace-pre-wrap text-[10px] text-zinc-300/80 overflow-auto max-h-40">
                   {JSON.stringify(result, null, 2)}
                 </pre>
               </details>

@@ -44,6 +44,15 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
+    # Profile details captured at signup. The role is fixed at signup and can
+    # only be changed later by an administrator, never by the user themselves.
+    full_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    department: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    state: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    # ACTIVE | PENDING_VERIFICATION | SUSPENDED | BLOCKED
+    status: Mapped[str] = mapped_column(String(30), default="ACTIVE", server_default="ACTIVE")
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
 
 class Case(Base):
     __tablename__ = "cases"

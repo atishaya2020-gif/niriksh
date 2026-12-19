@@ -3,13 +3,13 @@ import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 
 export const Toast = ({ message, type = 'info', onClose }) => {
   const styles = {
-    info: 'border-purple-500/50 bg-slate-950/90 text-purple-200',
-    success: 'border-emerald-500/50 bg-slate-950/90 text-emerald-300',
-    error: 'border-red-500/50 bg-slate-950/90 text-red-300'
+    info: 'border-white/10 bg-[#0A0A0A] text-zinc-200',
+    success: 'border-emerald-500/50 bg-[#0A0A0A] text-emerald-300',
+    error: 'border-red-500/50 bg-[#0A0A0A] text-red-300'
   };
 
   const icons = {
-    info: <Info className="w-5 h-5 text-purple-400" />,
+    info: <Info className="w-5 h-5 text-zinc-400" />,
     success: <CheckCircle2 className="w-5 h-5 text-emerald-400" />,
     error: <AlertCircle className="w-5 h-5 text-red-400" />
   };

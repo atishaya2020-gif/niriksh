@@ -27,11 +27,12 @@ export const PERMISSIONS = {
 
 const ALL_PERMISSIONS = Object.values(PERMISSIONS);
 
+// Kept in line with the backend's role ceilings (app/core/roles.py), so a
+// page is only shown when the backend will actually let this role use it.
 export const ROLE_PERMISSIONS = {
   [ROLES.SUPER_ADMIN]: ALL_PERMISSIONS,
   [ROLES.ADMIN]: ALL_PERMISSIONS,
-  [ROLES.SENIOR_INVESTIGATOR]: ALL_PERMISSIONS.filter(p => p !== PERMISSIONS.MANAGE_ROLES),
-  [ROLES.INVESTIGATOR]: [
+  [ROLES.SENIOR_INVESTIGATOR]: [
     PERMISSIONS.VIEW_DASHBOARD,
     PERMISSIONS.VIEW_CASES,
     PERMISSIONS.CREATE_CASE,
@@ -43,28 +44,32 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.GENERATE_REPORT,
     PERMISSIONS.REQUEST_CROSS_STATE_ACCESS
   ],
-  [ROLES.ANALYST]: [
+  [ROLES.INVESTIGATOR]: [
     PERMISSIONS.VIEW_DASHBOARD,
     PERMISSIONS.VIEW_CASES,
+    PERMISSIONS.CREATE_CASE,
+    PERMISSIONS.UPLOAD_DATA,
+    PERMISSIONS.VIEW_ALERTS,
+    PERMISSIONS.VIEW_EVIDENCE,
+    PERMISSIONS.GENERATE_REPORT,
+    PERMISSIONS.REQUEST_CROSS_STATE_ACCESS
+  ],
+  [ROLES.ANALYST]: [
+    PERMISSIONS.VIEW_DASHBOARD,
     PERMISSIONS.VIEW_ENTITIES,
     PERMISSIONS.VIEW_NETWORK,
     PERMISSIONS.VIEW_ALERTS,
-    PERMISSIONS.VIEW_EVIDENCE,
     PERMISSIONS.GENERATE_REPORT
   ],
   [ROLES.STATE_OFFICER]: [
     PERMISSIONS.VIEW_DASHBOARD,
     PERMISSIONS.VIEW_CASES,
-    PERMISSIONS.VIEW_ENTITIES,
-    PERMISSIONS.VIEW_NETWORK,
     PERMISSIONS.VIEW_ALERTS,
     PERMISSIONS.REQUEST_CROSS_STATE_ACCESS
   ],
   [ROLES.VIEWER]: [
     PERMISSIONS.VIEW_DASHBOARD,
-    PERMISSIONS.VIEW_CASES,
-    PERMISSIONS.VIEW_ENTITIES,
-    PERMISSIONS.VIEW_NETWORK
+    PERMISSIONS.VIEW_CASES
   ]
 };
 
@@ -73,3 +78,15 @@ export const hasPermission = (userRole, permission) => {
   const permissions = ROLE_PERMISSIONS[userRole] || [];
   return permissions.includes(permission);
 };
+
+// Roles a new officer can request on the signup page. Administrator roles
+// are never self-assigned; an existing administrator grants them.
+export const SIGNUP_ROLE_OPTIONS = [
+  { value: ROLES.SENIOR_INVESTIGATOR, label: 'Senior Investigator' },
+  { value: ROLES.INVESTIGATOR, label: 'Investigator' },
+  { value: ROLES.ANALYST, label: 'Analyst' },
+  { value: ROLES.STATE_OFFICER, label: 'State Officer' },
+  { value: ROLES.VIEWER, label: 'Viewer' }
+];
+
+export const formatRole = (role) => (role ? String(role).toUpperCase() : 'UNVERIFIED');

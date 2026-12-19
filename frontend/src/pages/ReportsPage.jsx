@@ -158,15 +158,15 @@ export const ReportsPage = () => {
 
   return (
 
-    <div className="space-y-6">
+    <div className="space-y-8">
 
-      <div className="border-b border-purple-900/30 pb-4">
+      <div className="border-b border-white/10 pb-6">
 
-        <h1 className="text-2xl font-extrabold text-white font-mono-id">
+        <h1 className="text-3xl page-title">
           INTELLIGENCE DOSSIER REPORT GENERATOR
         </h1>
 
-        <p className="text-xs text-purple-300/70 font-mono-id mt-1">
+        <p className="text-sm text-zinc-400 font-mono-id mt-2">
           Generate investigation reports from live case data
         </p>
 
@@ -273,7 +273,7 @@ export const ReportsPage = () => {
           className="p-6 sm:p-8 space-y-6"
         >
 
-          <div className="flex items-start justify-between border-b border-purple-900/40 pb-4">
+          <div className="flex items-start justify-between border-b border-white/10 pb-6">
 
             <div>
 
@@ -285,7 +285,7 @@ export const ReportsPage = () => {
                 {activeReport.title}
               </h2>
 
-              <p className="text-xs text-purple-300/70 mt-1">
+              <p className="text-xs text-zinc-300/70 mt-1">
                 Generated: {activeReport.generated_date}
               </p>
 
@@ -304,7 +304,7 @@ export const ReportsPage = () => {
 
           </div>
 
-          <div className="p-3 bg-purple-950/60 rounded-xl border border-purple-500/30 text-xs text-purple-200">
+          <div className="p-3 bg-white/[0.03] rounded-xl border border-white/10 text-xs text-zinc-200">
 
             <AlertCircle className="w-4 h-4 text-cyan-400 inline mr-2" />
 
@@ -319,14 +319,14 @@ export const ReportsPage = () => {
 
                 <div
                   key={index}
-                  className="p-4 bg-slate-950/60 rounded-xl border border-purple-900/30"
+                  className="p-4 bg-[#0A0A0A] rounded-xl border border-white/10"
                 >
 
                   <h4 className="text-xs font-bold text-cyan-300 mb-2">
                     {section.heading}
                   </h4>
 
-                  <p className="text-purple-200 leading-relaxed">
+                  <p className="text-zinc-200 leading-relaxed">
                     {section.content}
                   </p>
 

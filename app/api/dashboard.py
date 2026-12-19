@@ -16,7 +16,7 @@ router = APIRouter(
 
 
 def neo4j_count(query: str, **params) -> int:
-    rows = neo4j_client.execute(query, **params)
+    rows = neo4j_client.execute_optional(query, **params)
     return int(rows[0]["count"]) if rows else 0
 
 

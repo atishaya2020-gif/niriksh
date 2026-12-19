@@ -28,7 +28,8 @@ apiClient.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem('niriksh_current_user');
-      if (window.location.pathname !== '/login') {
+      const path = window.location.pathname;
+      if (path !== '/login' && path !== '/signup' && path !== '/') {
         window.location.href = '/login';
       }
     }
@@ -56,8 +57,11 @@ export const apiPost = async (url, data = {}, config = {}) => {
 
 export const apiUpload = async (url, formData) => {
   try {
+    // CSV processing (records + graph building) can take minutes, so uploads
+    // must not use the normal 15 second timeout.
     const response = await apiClient.post(url, formData, {
-      headers: { 'Content-Type': undefined }
+      headers: { 'Content-Type': undefined },
+      timeout: 10 * 60 * 1000
     });
     return response.data;
   } catch (error) {

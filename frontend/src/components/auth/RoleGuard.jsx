@@ -1,13 +1,14 @@
 import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useOutletContext } from 'react-router-dom';
 import authService from '../../services/authService';
 import { hasPermission } from '../../config/permissions';
 
 export const RoleGuard = ({ permission, children }) => {
-  const user = authService.getCurrentUser();
-  const userRole = user?.role;
+  // Prefer the user the layout just refreshed from the backend.
+  const context = useOutletContext();
+  const user = context?.currentUser || authService.getCurrentUser();
 
-  if (permission && !hasPermission(userRole, permission)) {
+  if (permission && !hasPermission(user?.role, permission)) {
     return <Navigate to="/access-denied" replace />;
   }
 

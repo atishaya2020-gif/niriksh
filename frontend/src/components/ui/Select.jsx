@@ -11,18 +11,18 @@ export const Select = ({
   return (
     <div className="w-full space-y-1.5">
       {label && (
-        <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300/80">
+        <label className="block text-[11px] font-semibold uppercase tracking-widest text-zinc-400 font-mono-id">
           {label}
         </label>
       )}
       <select
         value={value}
         onChange={onChange}
-        className={`w-full bg-slate-950/80 text-purple-100 border border-purple-500/30 focus:border-purple-400 focus:ring-1 focus:ring-purple-400/50 rounded-lg px-3 py-2 text-sm transition-all outline-none cursor-pointer ${className}`}
+        className={`w-full bg-[#0A0A0A] text-zinc-100 border border-white/10 focus:border-cyan-400/70 focus:ring-1 focus:ring-cyan-400/30 rounded-lg px-3 py-2 text-sm transition-all outline-none cursor-pointer ${className}`}
         {...props}
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-slate-900 text-purple-100">
+          <option key={opt.value} value={opt.value} className="bg-[#111111] text-zinc-100">
             {opt.label}
           </option>
         ))}
