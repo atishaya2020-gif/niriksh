@@ -31,13 +31,13 @@ export const AdminInvitationsPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-purple-900/30 pb-4">
+    <div className="space-y-8">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-white font-mono-id tracking-tight">
+          <h1 className="text-3xl page-title">
             ADMINISTRATION • INVITATION TOKENS
           </h1>
-          <p className="text-xs text-purple-300/70 font-mono-id mt-1">
+          <p className="text-sm text-zinc-400 font-mono-id mt-2">
             Generate secure invitation token keys for government officer signup verification
           </p>
         </div>
@@ -49,14 +49,14 @@ export const AdminInvitationsPage = () => {
 
       <Table headers={['Token Code', 'Assigned Role', 'Jurisdiction State', 'Status', 'Created Date', 'Action']}>
         {tokens.map((t) => (
-          <tr key={t.id} className="hover:bg-purple-900/20 font-mono-id text-xs">
+          <tr key={t.id} className="hover:bg-white/5 font-mono-id text-xs">
             <td className="px-4 py-3.5 font-bold text-cyan-300">{t.code}</td>
-            <td className="px-4 py-3.5 text-purple-200">{t.role}</td>
-            <td className="px-4 py-3.5 text-purple-300">{t.state}</td>
+            <td className="px-4 py-3.5 text-zinc-200">{t.role}</td>
+            <td className="px-4 py-3.5 text-zinc-300">{t.state}</td>
             <td className="px-4 py-3.5">
               <Badge status={t.status} size="sm" />
             </td>
-            <td className="px-4 py-3.5 text-purple-400/60">{t.created}</td>
+            <td className="px-4 py-3.5 text-zinc-500">{t.created}</td>
             <td className="px-4 py-3.5">
               <Button
                 variant="secondary"

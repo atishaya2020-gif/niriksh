@@ -9,19 +9,19 @@ export const AdminAccessPage = () => {
   const permissionsList = Object.keys(PERMISSIONS);
 
   return (
-    <div className="space-y-6">
-      <div className="border-b border-purple-900/30 pb-4">
-        <h1 className="text-2xl font-extrabold text-white font-mono-id tracking-tight">
+    <div className="space-y-8">
+      <div className="border-b border-white/10 pb-6">
+        <h1 className="text-3xl page-title">
           ADMINISTRATION • ACCESS CONTROL MATRIX
         </h1>
-        <p className="text-xs text-purple-300/70 font-mono-id mt-1">
+        <p className="text-sm text-zinc-400 font-mono-id mt-2">
           Role-Based Access Control (RBAC) permission definitions and route enforcement rules
         </p>
       </div>
 
       <Table headers={['Permission Name', ...rolesList]}>
         {permissionsList.map((permKey) => (
-          <tr key={permKey} className="hover:bg-purple-900/20 font-mono-id text-xs">
+          <tr key={permKey} className="hover:bg-white/5 font-mono-id text-xs">
             <td className="px-4 py-3 font-bold text-cyan-300">{permKey}</td>
             {rolesList.map((roleKey) => {
               const hasPerm = (ROLE_PERMISSIONS[roleKey] || []).includes(PERMISSIONS[permKey]);
@@ -32,7 +32,7 @@ export const AdminAccessPage = () => {
                       <Check className="w-3.5 h-3.5" />
                     </span>
                   ) : (
-                    <span className="inline-flex p-1 bg-slate-950 rounded border border-purple-900/30 text-purple-400/40">
+                    <span className="inline-flex p-1 bg-[#0A0A0A] rounded border border-white/10 text-zinc-500">
                       <X className="w-3.5 h-3.5" />
                     </span>
                   )}

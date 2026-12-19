@@ -93,9 +93,12 @@ def import_csv(db: Session, case: Case, path: str, job: ProcessingJob | None = N
 
     if job is not None:
         update_job(db, job, "GRAPH_PENDING")
+        # sync_job_graph() closes this session, after which job attributes
+        # that were not copied back (such as record_ids) can no longer load.
+        record_count = len(job.record_ids or [])
         graph_result = sync_job_graph(db, job)
         if not graph_result.get("success"):
-            result["graph_failed"] += max(len(job.record_ids or []), 1)
+            result["graph_failed"] += max(record_count, 1)
             result["errors"].append({"reason": graph_result.get("message") or "Graph synchronization failed"})
             result["status"] = "completed_with_errors"
             return result

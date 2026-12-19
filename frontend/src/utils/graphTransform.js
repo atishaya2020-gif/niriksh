@@ -45,11 +45,11 @@ export const getNodeColor = (type, risk) => {
   
   switch (type) {
     case 'PERSON':
-      return '#8B5CF6'; // purple
-    case 'PHONE':
-      return '#A855F7'; // bright violet
-    case 'LOCATION':
       return '#22D3EE'; // cyan
+    case 'PHONE':
+      return '#67E8F9'; // light cyan
+    case 'LOCATION':
+      return '#4ADE80'; // green
     case 'VEHICLE':
       return '#F97316'; // orange
     case 'FINANCIAL_ACCOUNT':
@@ -57,7 +57,7 @@ export const getNodeColor = (type, risk) => {
     case 'ORGANIZATION':
       return '#38BDF8'; // blue
     case 'CASE':
-      return '#C084FC'; // light purple
+      return '#A3E635'; // lime
     case 'EVENT':
       return '#EAB308'; // yellow
     case 'TRANSACTION':

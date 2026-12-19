@@ -37,6 +37,8 @@ import AdminAccessPage from './pages/admin/AdminAccessPage';
 import AdminInvitationsPage from './pages/admin/AdminInvitationsPage';
 import AdminAuditPage from './pages/admin/AdminAuditPage';
 
+const guard = (permission, page) => <RoleGuard permission={permission}>{page}</RoleGuard>;
+
 export function App() {
   return (
     <Router>
@@ -55,18 +57,18 @@ export function App() {
             </ProtectedRoute>
           }
         >
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/investigations" element={<CasesPage />} />
-          <Route path="/cases" element={<CasesPage />} />
-          <Route path="/cases/:caseId" element={<CaseDetailsPage />} />
-          <Route path="/data-intake" element={<DataIntakePage />} />
-          <Route path="/entities" element={<EntitiesPage />} />
-          <Route path="/entities/:entityId" element={<EntityDetailsPage />} />
-          <Route path="/network" element={<NetworkPage />} />
-          <Route path="/network/disruption" element={<DisruptionPage />} />
-          <Route path="/alerts" element={<AlertsPage />} />
-          <Route path="/evidence" element={<EvidencePage />} />
-          <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/dashboard" element={guard(PERMISSIONS.VIEW_DASHBOARD, <DashboardPage />)} />
+          <Route path="/investigations" element={guard(PERMISSIONS.VIEW_CASES, <CasesPage />)} />
+          <Route path="/cases" element={guard(PERMISSIONS.VIEW_CASES, <CasesPage />)} />
+          <Route path="/cases/:caseId" element={guard(PERMISSIONS.VIEW_CASES, <CaseDetailsPage />)} />
+          <Route path="/data-intake" element={guard(PERMISSIONS.UPLOAD_DATA, <DataIntakePage />)} />
+          <Route path="/entities" element={guard(PERMISSIONS.VIEW_ENTITIES, <EntitiesPage />)} />
+          <Route path="/entities/:entityId" element={guard(PERMISSIONS.VIEW_ENTITIES, <EntityDetailsPage />)} />
+          <Route path="/network" element={guard(PERMISSIONS.VIEW_NETWORK, <NetworkPage />)} />
+          <Route path="/network/disruption" element={guard(PERMISSIONS.VIEW_NETWORK, <DisruptionPage />)} />
+          <Route path="/alerts" element={guard(PERMISSIONS.VIEW_ALERTS, <AlertsPage />)} />
+          <Route path="/evidence" element={guard(PERMISSIONS.VIEW_EVIDENCE, <EvidencePage />)} />
+          <Route path="/reports" element={guard(PERMISSIONS.GENERATE_REPORT, <ReportsPage />)} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/settings" element={<SettingsPage />} />

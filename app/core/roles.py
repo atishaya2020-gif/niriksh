@@ -32,6 +32,17 @@ ROLE_CAPABILITY_CEILINGS = {
 }
 
 VALID_ROLES = set(ROLE_CAPABILITY_CEILINGS.keys())
+
+# Roles a person may pick for themselves when signing up. Administrator
+# roles are only ever assigned by an existing administrator.
+SELF_SIGNUP_ROLES = {
+    "SENIOR_INVESTIGATOR",
+    "INVESTIGATOR",
+    "ANALYST",
+    "STATE_OFFICER",
+    "VIEWER",
+}
+ADMIN_ROLES = {"ADMIN", "SUPER_ADMIN"}
 UNKNOWN_ROLE = "UNKNOWN"
 
 

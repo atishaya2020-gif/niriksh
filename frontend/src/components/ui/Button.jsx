@@ -12,19 +12,19 @@ export const Button = ({
 }) => {
   const variantStyles = {
     primary:
-      'bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-900/40 hover:shadow-purple-600/50 border border-purple-400/30',
+      'bg-cyan-400 hover:bg-cyan-300 text-black font-semibold border border-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.25)]',
     secondary:
-      'bg-slate-900/80 hover:bg-purple-950/60 text-purple-200 border border-purple-500/30 hover:border-purple-400/60 shadow-md',
+      'bg-[#0A0A0A] hover:bg-white/5 text-white border border-white/15 hover:border-white/30',
     cyan:
-      'bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white shadow-lg shadow-cyan-900/40 hover:shadow-cyan-500/50 border border-cyan-400/30',
+      'bg-cyan-400 hover:bg-cyan-300 text-black font-semibold border border-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.25)]',
     danger:
-      'bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white shadow-lg shadow-red-900/40 border border-red-400/30',
+      'bg-red-950/70 hover:bg-red-900/70 text-red-200 border border-red-500/40 hover:border-red-400/70',
     outline:
-      'bg-transparent border border-purple-500/40 hover:border-purple-400 text-purple-200 hover:bg-purple-900/20'
+      'bg-transparent border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 hover:bg-cyan-950/30'
   };
 
   const sizeStyles = {
-    sm: 'px-3 py-1.5 text-xs rounded-md',
+    sm: 'px-3.5 py-1.5 text-xs rounded-lg',
     md: 'px-4 py-2 text-sm rounded-lg',
     lg: 'px-6 py-3 text-base rounded-xl font-semibold'
   };

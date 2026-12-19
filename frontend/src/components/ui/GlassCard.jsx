@@ -5,7 +5,7 @@ export const GlassCard = ({
   className = '',
   hoverEffect = true,
   glow = false,
-  glowColor = 'purple',
+  glowColor = 'cyan',
   onClick,
   ...props
 }) => {

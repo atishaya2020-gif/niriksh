@@ -32,25 +32,25 @@ export const Drawer = ({
 
       {/* Drawer Panel */}
       <div
-        className={`relative z-10 h-full ${width} glass-panel border-l border-purple-500/40 shadow-2xl shadow-purple-950/80 p-6 flex flex-col transition-all duration-300 transform translate-x-0 ${className}`}
+        className={`relative z-10 h-full ${width} glass-panel border-l border-white/10 shadow-2xl shadow-black/40 p-6 flex flex-col transition-all duration-300 transform translate-x-0 ${className}`}
       >
         {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-purple-900/40 mb-4">
+        <div className="flex items-start justify-between pb-4 border-b border-white/10 mb-4">
           <div>
             {title && (
-              <h3 className="text-lg font-bold text-purple-100 tracking-wide">
+              <h3 className="text-lg font-bold text-zinc-100 tracking-wide">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-xs text-purple-300/70 font-mono-id mt-0.5">
+              <p className="text-xs text-zinc-300/70 font-mono-id mt-0.5">
                 {subtitle}
               </p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-purple-400 hover:text-purple-100 hover:bg-purple-900/40 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-white/5 rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

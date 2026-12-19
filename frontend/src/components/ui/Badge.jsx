@@ -2,13 +2,13 @@ import React from 'react';
 
 export const Badge = ({
   children,
-  variant = 'purple',
+  variant = 'neutral',
   risk,
   status,
   className = '',
   size = 'md'
 }) => {
-  let badgeStyle = 'bg-purple-900/40 text-purple-200 border-purple-500/30';
+  let badgeStyle = 'bg-white/5 text-zinc-200 border-white/15';
 
   if (risk) {
     switch (risk.toUpperCase()) {
@@ -30,10 +30,16 @@ export const Badge = ({
   } else if (status) {
     switch (status.toUpperCase()) {
       case 'ACTIVE':
-        badgeStyle = 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40';
+      case 'APPROVED':
+      case 'SUCCESS':
+      case 'COMPLETED':
+        badgeStyle = 'bg-emerald-950/60 text-emerald-400 border-emerald-500/40';
         break;
       case 'IN_PROGRESS':
         badgeStyle = 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40';
+        break;
+      case 'PENDING_VERIFICATION':
+        badgeStyle = 'bg-cyan-950/50 text-cyan-300 border-cyan-500/50';
         break;
       case 'ON_HOLD':
       case 'PENDING':
@@ -41,11 +47,13 @@ export const Badge = ({
         break;
       case 'SUSPENDED':
       case 'BLOCKED':
+      case 'REJECTED':
+      case 'FAILED':
         badgeStyle = 'bg-red-950/80 text-red-400 border-red-500/40';
         break;
       case 'CLOSED':
       case 'RESOLVED':
-        badgeStyle = 'bg-slate-900/80 text-slate-400 border-slate-700';
+        badgeStyle = 'bg-white/[0.04] text-slate-400 border-slate-700';
         break;
       default:
         break;
@@ -64,7 +72,7 @@ export const Badge = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-1 font-mono-id tracking-wider font-semibold rounded-md border uppercase ${sizes[size]} ${badgeStyle} ${className}`}
+      className={`inline-flex items-center gap-1 font-mono-id tracking-wider font-semibold rounded-full border uppercase ${sizes[size]} ${badgeStyle} ${className}`}
     >
       {risk && <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />}
       {children || risk || status}

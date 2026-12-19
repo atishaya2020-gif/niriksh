@@ -22,13 +22,13 @@ export const NotificationsPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-purple-900/30 pb-4">
+    <div className="space-y-8">
+      <div className="flex items-center justify-between border-b border-white/10 pb-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-white font-mono-id tracking-tight">
+          <h1 className="text-3xl page-title">
             SYSTEM NOTIFICATIONS & ALERTS
           </h1>
-          <p className="text-xs text-purple-300/70 font-mono-id mt-1">
+          <p className="text-sm text-zinc-400 font-mono-id mt-2">
             Real-time notifications log for cross-case matches, data intake, and access requests
           </p>
         </div>
@@ -43,7 +43,7 @@ export const NotificationsPage = () => {
           <GlassCard key={ntf.id} hoverEffect className="p-4">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="p-2.5 bg-purple-950/80 border border-purple-500/30 rounded-xl text-purple-300">
+                <div className="p-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-zinc-300">
                   {ntf.type === 'ALERT' ? (
                     <Radio className="w-5 h-5 text-red-400" />
                   ) : ntf.type === 'ACCESS' ? (
@@ -53,9 +53,9 @@ export const NotificationsPage = () => {
                   )}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-purple-100">{ntf.title}</h4>
-                  <p className="text-xs font-mono-id text-purple-200 mt-1">{ntf.message}</p>
-                  <span className="text-[10px] font-mono-id text-purple-400/60 block mt-2">
+                  <h4 className="text-sm font-bold text-zinc-100">{ntf.title}</h4>
+                  <p className="text-xs font-mono-id text-zinc-200 mt-1">{ntf.message}</p>
+                  <span className="text-[10px] font-mono-id text-zinc-500 block mt-2">
                     {ntf.timestamp}
                   </span>
                 </div>

@@ -29,7 +29,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component responsibilities 
 - Neo4j graph database
 - pandas-based CSV ingestion and Python normalization utilities
 - spaCy dependency reserved for future unstructured-text extraction
-- JWT authentication with an RBAC-ready user role field; endpoint-level RBAC enforcement is not yet implemented
+- JWT authentication with officer signup, administrator verification and role-based capability checks
 - Frontend: TBD
 
 ## Prerequisites
@@ -87,6 +87,17 @@ Authorization: Bearer <access_token>
 ```
 
 Use a non-demo password and secret configuration for any shared or deployed environment.
+
+### Signup and roles
+
+1. A new officer opens `/signup` in the frontend (`POST /api/auth/signup`) and picks their role and state once. Administrator roles cannot be requested.
+2. The account is created as `PENDING_VERIFICATION` and cannot sign in yet.
+3. An administrator approves it on **Administration → Users** (`PATCH /api/admin/users/{id}/status`).
+4. From then on the role comes from the account. There is no role switcher in the app; only an administrator can correct another officer's role, and nobody can change their own.
+
+The officer's state becomes their jurisdiction. Whoever creates a case gets their role's capabilities on it, and officers of the same state get read access.
+
+Existing databases get the new user columns automatically on startup (or run `alembic upgrade head`).
 
 ## Tests
 

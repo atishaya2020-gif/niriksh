@@ -19,22 +19,22 @@ export const AccessDeniedPage = () => {
           <h2 className="text-2xl font-extrabold text-white font-mono-id tracking-wider">
             ACCESS RESTRICTED
           </h2>
-          <p className="text-xs text-purple-300/80 mt-2 font-mono-id">
+          <p className="text-xs text-zinc-300/80 mt-2 font-mono-id">
             You do not have the required authorization to access this security resource.
           </p>
         </div>
 
-        <div className="p-4 bg-slate-950/80 rounded-xl border border-purple-900/30 text-xs font-mono-id text-left space-y-2">
+        <div className="p-4 bg-[#0A0A0A] rounded-xl border border-white/10 text-xs font-mono-id text-left space-y-2">
           <div className="flex justify-between">
-            <span className="text-purple-400">Current Role:</span>
+            <span className="text-zinc-400">Current Role:</span>
             <span className="font-bold text-yellow-400">{user?.role || 'ANALYST'}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-purple-400">Officer ID:</span>
-            <span className="text-purple-200">{user?.employee_id || 'EMP001'}</span>
+            <span className="text-zinc-400">Officer ID:</span>
+            <span className="text-zinc-200">{user?.employee_id || 'EMP001'}</span>
           </div>
-          <div className="flex justify-between border-t border-purple-900/40 pt-2">
-            <span className="text-purple-400">Required Permission:</span>
+          <div className="flex justify-between border-t border-white/10 pt-2">
+            <span className="text-zinc-400">Required Permission:</span>
             <span className="font-bold text-red-400">ADMIN_AUTHORIZATION</span>
           </div>
         </div>

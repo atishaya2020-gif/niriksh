@@ -37,7 +37,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
     <Modal isOpen={isOpen} onClose={onClose} maxWidth="max-w-xl">
       <div className="space-y-4">
         <div className="relative">
-          <Search className="absolute left-3.5 top-3.5 w-4 h-4 text-purple-400/60" />
+          <Search className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-500" />
           <input
             type="text"
             autoFocus
@@ -47,19 +47,19 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
               handleSearch(e.target.value);
             }}
             placeholder="Global search: Type 'Raj Kumar', 'DEMO-SIH', 'Wire Transfer'..."
-            className="w-full bg-slate-950 text-purple-100 placeholder-purple-400/40 border border-purple-500/40 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400 font-mono-id"
+            className="w-full bg-[#0A0A0A] text-zinc-100 placeholder-zinc-400/40 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/30 font-mono-id"
           />
         </div>
 
         {!query && (
-          <div className="py-8 text-center text-xs text-purple-300/50 font-mono-id space-y-1">
+          <div className="py-8 text-center text-xs text-zinc-300/50 font-mono-id space-y-1">
             <p>TYPE TO SEARCH ACROSS SYSTEM INTELLIGENCE</p>
-            <p className="text-[10px] text-purple-400/40">Entities • Cases • Alerts</p>
+            <p className="text-[10px] text-zinc-500">Entities • Cases • Alerts</p>
           </div>
         )}
 
         {searching && (
-          <div className="py-4 text-center text-xs text-purple-300/50 font-mono-id">
+          <div className="py-4 text-center text-xs text-zinc-300/50 font-mono-id">
             Searching backend...
           </div>
         )}
@@ -67,7 +67,7 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
         {results && !searching && (
           <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
             {results.results.length === 0 && (
-              <p className="py-6 text-center text-xs text-purple-300/50 font-mono-id">
+              <p className="py-6 text-center text-xs text-zinc-300/50 font-mono-id">
                 No intelligence records match query "{query}"
               </p>
             )}
@@ -84,11 +84,11 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                         handleSelect(`/entities/${encodeURIComponent(r.entity_id || r.label || idx)}`);
                       }
                     }}
-                    className="p-2.5 bg-slate-900/60 border border-purple-900/40 hover:border-purple-500/40 rounded-xl flex items-center justify-between cursor-pointer transition-colors"
+                    className="p-2.5 bg-white/[0.04] border border-white/10 hover:border-cyan-500/50 rounded-xl flex items-center justify-between cursor-pointer transition-colors"
                   >
                     <div>
-                      <span className="text-xs font-bold text-purple-100">{r.label || r.name}</span>
-                      <span className="ml-2 text-[10px] font-mono-id px-1.5 py-0.5 rounded bg-purple-900/40 text-purple-300">
+                      <span className="text-xs font-bold text-zinc-100">{r.label || r.name}</span>
+                      <span className="ml-2 text-[10px] font-mono-id px-1.5 py-0.5 rounded bg-white/[0.03] text-zinc-300">
                         {r.entity_type || r.type}
                       </span>
                       {r.risk && (
@@ -102,14 +102,14 @@ export const GlobalSearchModal = ({ isOpen, onClose }) => {
                         </span>
                       )}
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-purple-400/60" />
+                    <ArrowRight className="w-3.5 h-3.5 text-zinc-500" />
                   </div>
                 ))}
               </div>
             )}
 
             {results.count > results.results.length && (
-              <p className="text-center text-[10px] text-purple-400/50 font-mono-id">
+              <p className="text-center text-[10px] text-zinc-500 font-mono-id">
                 Showing {results.results.length} of {results.count} results
               </p>
             )}

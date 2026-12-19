@@ -15,6 +15,9 @@ from app.services.authorization import (
 from app.core.roles import normalize_role
 
 
+from app.services.access_provisioning import grant_creator_access
+
+
 router = APIRouter(
     prefix="/cases",
     tags=["Cases"],
@@ -29,12 +32,26 @@ def create_case(
 ):
     require_global_capability(user, "case:create")
 
+    case_number = payload.case_number.strip()
+    title = payload.title.strip()
+    if not case_number or not title:
+        raise HTTPException(status_code=400, detail="Case number and title are required.")
+    if db.query(Case).filter(Case.case_number == case_number).first():
+        raise HTTPException(status_code=409, detail="A case with this case number already exists.")
+
     case = Case(
-        **payload.model_dump(),
+        case_number=case_number,
+        title=title,
+        description=(payload.description or "").strip() or None,
         created_by=user.id,
     )
 
     db.add(case)
+    db.flush()
+
+    # The creator must be able to see and work on the case they just made.
+    grant_creator_access(db, case, user)
+
     db.commit()
     db.refresh(case)
 
@@ -128,7 +145,7 @@ def get_case_overview(
     RETURN count(DISTINCT n) AS count
     """
 
-    entity_rows = neo4j_client.execute(
+    entity_rows = neo4j_client.execute_optional(
         entity_query,
         case_id=case_id,
     )
@@ -148,7 +165,7 @@ def get_case_overview(
     RETURN count(DISTINCT rel) AS count
     """
 
-    relationship_rows = neo4j_client.execute(
+    relationship_rows = neo4j_client.execute_optional(
         relationship_query,
         case_id=case_id,
     )
@@ -179,7 +196,7 @@ def get_case_overview(
         connections
     """
 
-    key_entity_rows = neo4j_client.execute(
+    key_entity_rows = neo4j_client.execute_optional(
         key_entities_query,
         case_id=case_id,
     )

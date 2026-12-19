@@ -18,13 +18,13 @@ export const AdminAuditPage = () => {
   }, []);
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-purple-900/30 pb-4">
+    <div className="space-y-8">
+      <div className="flex items-center justify-between border-b border-white/10 pb-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-white font-mono-id tracking-tight">
+          <h1 className="text-3xl page-title">
             ADMINISTRATION • IMMUTABLE AUDIT LOGS
           </h1>
-          <p className="text-xs text-purple-300/70 font-mono-id mt-1">
+          <p className="text-sm text-zinc-400 font-mono-id mt-2">
             Immutable digital ledger recording officer actions, data intake events, and access requests
           </p>
         </div>
@@ -48,17 +48,17 @@ export const AdminAuditPage = () => {
           ]}
         >
           {logs.map((log) => (
-            <tr key={log.id} className="hover:bg-purple-900/20 font-mono-id text-xs">
+            <tr key={log.id} className="hover:bg-white/5 font-mono-id text-xs">
               <td className="px-4 py-3.5 text-cyan-300 font-bold">{log.timestamp}</td>
-              <td className="px-4 py-3.5 text-purple-200">{log.user_id}</td>
-              <td className="px-4 py-3.5 font-semibold text-purple-100">{log.user_name}</td>
+              <td className="px-4 py-3.5 text-zinc-200">{log.user_id}</td>
+              <td className="px-4 py-3.5 font-semibold text-zinc-100">{log.user_name}</td>
               <td className="px-4 py-3.5 text-cyan-400 font-bold">{log.action}</td>
-              <td className="px-4 py-3.5 text-purple-300">{log.resource}</td>
-              <td className="px-4 py-3.5 text-purple-400/60">{log.ip_address}</td>
+              <td className="px-4 py-3.5 text-zinc-300">{log.resource}</td>
+              <td className="px-4 py-3.5 text-zinc-500">{log.ip_address}</td>
               <td className="px-4 py-3.5">
                 <Badge status={log.status} size="sm" />
               </td>
-              <td className="px-4 py-3.5 text-purple-300/80 truncate max-w-[200px]">
+              <td className="px-4 py-3.5 text-zinc-300/80 truncate max-w-[200px]">
                 {log.details}
               </td>
             </tr>

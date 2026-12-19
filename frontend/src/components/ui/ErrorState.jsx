@@ -13,7 +13,7 @@ export const ErrorState = ({
         <AlertTriangle className="w-6 h-6" />
       </div>
       <h4 className="text-sm font-semibold text-red-200 font-mono-id">{title}</h4>
-      <p className="text-xs text-purple-300/70 max-w-md mt-1 mb-4 font-mono-id">
+      <p className="text-xs text-zinc-300/70 max-w-md mt-1 mb-4 font-mono-id">
         {message}
       </p>
       {onRetry && (
